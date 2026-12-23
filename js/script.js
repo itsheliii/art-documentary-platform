@@ -34,3 +34,34 @@ paintings.forEach(function(painting) {
         </article>
     `;
 });
+
+
+// ------------------ Popup ------------------------- 
+
+const modal = document.querySelector("painting-modal");
+const cards = document.querySelectorAll(".art-card");
+
+
+// 1. Click a card → fill the popup with that painting → open it
+cards.forEach(function (card, index) {
+    card.addEventListener("click", function () {
+        const painting = paintings[index];
+        document.querySelector("#modal-img").src = painting.image;
+        document.querySelector("#modal-img").alt = painting.alt;
+        document.querySelector("#modal-title").textContent = painting.title;
+        document.querySelector("#modal-story").textContent = painting.story;
+        modal.showModal();
+    });
+});
+
+// 2. Click ✕ → close
+document.querySelector("#modal-close").addEventListener("click", function () {
+    modal.close();
+});
+
+// 3. Click the dark area outside → close
+modal.addEventListener("click", function (event) {
+    if (event.target === modal) {
+        modal.close();
+    }
+});

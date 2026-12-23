@@ -83,7 +83,17 @@
         <p>&copy; <span id="year"></span> Heli. All artwork and stories belong to the artist.</p>
     </footer>
 
+
     <!-- The script goes at the END of body, so all the HTML above exists before the JavaScript runs -->
+    <!-- POPUP: hidden until a card is clicked -->
+    <dialog id="painting-modal" class="modal">
+        <div class="modal-content">
+            <button id="modal-close" class="modal-close" aria-label="Close">&times;</button>
+            <img id="modal-img" src="" alt="">
+            <h3 id="modal-title"></h3>
+            <p id="modal-story"></p>
+        </div>
+    </dialog>
     <script src="js/script.js"></script>
 </body>
 </html>
