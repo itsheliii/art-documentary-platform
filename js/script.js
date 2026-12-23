@@ -38,7 +38,7 @@ paintings.forEach(function(painting) {
 
 // ------------------ Popup ------------------------- 
 
-const modal = document.querySelector("painting-modal");
+const modal = document.querySelector("#painting-modal");
 const cards = document.querySelectorAll(".art-card");
 
 
