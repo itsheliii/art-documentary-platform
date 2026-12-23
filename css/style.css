@@ -294,3 +294,14 @@ h1, h2 {
     font-size: 1.5rem;
     cursor: pointer;
 }
+
+/* ---------- Shop ---------- */
+.price {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 1.1rem;
+}
+
+.art-card .button {
+    margin: 0 1rem 1.5rem;
+}

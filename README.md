@@ -21,6 +21,9 @@ I'm a Computer Science student building this from scratch to learn full-stack de
 - [ ] **Phase 3 — Backend:** Spring Boot app + database
 - [ ] **Phase 4 — Admin dashboard:** secure login, manage artwork and stories
 - [ ] **Phase 5 — Advanced features:** comments, likes, saves, commissions, purchasing
+- Likes, saves and sharing
+- Analytics dashboard (visits, likes, top paintings, orders)
+- Checkout with Stripe
 - [ ] **Phase 6 — Deployment:** live on the internet (free hosting first, paid only if needed)
 
 ## Progress log
