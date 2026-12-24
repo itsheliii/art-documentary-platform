@@ -82,3 +82,85 @@ paintings.forEach(function (painting) {
         `;
     }
 });
+
+
+// ------------------ Commission form -------------------------
+const form = document.querySelector("#commission-form");
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();   // stop the page from reloading
+
+    // 1. Read what the visitor typed
+    const name    = document.querySelector("#c-name").value;
+    const email   = document.querySelector("#c-email").value;
+    const type    = document.querySelector("#c-type").value;
+    const budget  = document.querySelector("#c-budget").value;
+    const details = document.querySelector("#c-details").value;
+
+    // 2. Build the email
+    const subject = "Commission request from " + name;
+    const body =
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n" +
+        "Type: " + type + "\n" +
+        "Budget: " + budget + "\n\n" +
+        "Idea:\n" + details;
+
+    // 3. Open the visitor's email app with everything filled in
+    window.location.href = "mailto:" + myEmail +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+});
+
+// ------------------ One section at a time -------------------------
+const sections = document.querySelectorAll("main > section");
+const navLinks = document.querySelectorAll(".nav-links a");
+
+function showSection(id) {
+    // if the #name doesn't match a section, go back to Home
+    if (!document.getElementById(id)) {
+        id = "home";
+    }
+
+    // show the matching section, hide all others
+    sections.forEach(function (section) {
+        section.classList.toggle("active", section.id === id);
+    });
+
+    // highlight the matching nav link
+    navLinks.forEach(function (link) {
+        link.classList.toggle("active-link", link.getAttribute("href") === "#" + id);
+    });
+
+    window.scrollTo(0, 0);
+}
+
+// runs every time the #name in the address bar changes
+// (clicking a nav link, the "Explore the gallery" button, or the Back button)
+window.addEventListener("hashchange", function () {
+    showSection(location.hash.slice(1));
+});
+
+// runs once when the page first opens
+showSection(location.hash.slice(1));
+
+
+// ------------------ Phone menu (☰) -------------------------
+const menuButton = document.querySelector("#menu-toggle");
+const navList = document.querySelector(".nav-links");
+
+// tap ☰ → open the menu, tap ✕ → close it
+menuButton.addEventListener("click", function () {
+    const isOpen = navList.classList.toggle("open");
+    menuButton.textContent = isOpen ? "✕" : "☰";
+    menuButton.setAttribute("aria-expanded", isOpen);
+});
+
+// after choosing a link, close the menu
+navLinks.forEach(function (link) {
+    link.addEventListener("click", function () {
+        navList.classList.remove("open");
+        menuButton.textContent = "☰";
+        menuButton.setAttribute("aria-expanded", false);
+    });
+});

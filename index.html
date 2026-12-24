@@ -22,12 +22,14 @@
             <a href="#home" class="nav-logo">
                 <img src="images/heli-logo.png" alt="Heli — Art, Stories, Beyond">
             </a>
+            <button id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#gallery">Gallery</a></li>
                 <li><a href="#stories">Stories</a></li>
                 <li><a href="#shop">Shop</a></li>
                 <li><a href="#about">About</a></li>
+                <li><a href="#commission">Commission</a></li>
             </ul>
         </nav>
     </header>
@@ -65,11 +67,49 @@
             <p>The inspiration and emotions behind each piece.</p>
         </section>
 
-        <section id="shop" class="section">
+        <section id="shop" class="section"> 
             <h2>Shop</h2>
             <p>Original paintings available for purchase.</p>
             <div id="shop-grid" class="gallery-grid"></div>
         </section>
+
+                <!-- COMMISSION: visitors request a custom painting -->
+        <section id="commission" class="section">
+            <h2>Commission a Painting</h2>
+            <p>Want something made just for you? Tell me your idea.</p>
+
+            <form id="commission-form" class="commission-form">
+                <label for="c-name">Your name</label>
+                <input type="text" id="c-name" required>
+
+                <label for="c-email">Your email</label>
+                <input type="email" id="c-email" required>
+
+                <label for="c-type">What would you like painted?</label>
+                <select id="c-type">
+                    <option>Florals/botanicals</option>
+                    <option>Abstact</option>
+                    <option>Landscape / place</option>
+                    <option>Custom illustrations</option>
+                    <option>Something else</option>
+                </select>
+
+                <label for="c-budget">Budget</label>
+                <select id="c-budget">
+                    <option>Under $100</option>
+                    <option>$100 – $250</option>
+                    <option>$250 – $500</option>
+                    <option>$500+</option>
+                </select>
+
+                <label for="c-details">Tell me about your idea</label>
+                <textarea id="c-details" rows="5" required></textarea>
+                <p class="form-hint">📎 You can attach reference photos in the email that opens next.</p>
+
+                <button type="submit" class="button">Send request</button>
+            </form>
+        </section>
+
 
         <section id="about" class="section section-alt">
             <h2>About</h2>

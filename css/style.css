@@ -305,3 +305,113 @@ h1, h2 {
 .art-card .button {
     margin: 0 1rem 1.5rem;
 }
+
+.form-hint {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin: 0;
+}
+
+/* ---------- Commission form ---------- */
+.commission-form {
+    max-width: 500px;
+    margin: 2rem auto 0;
+    display: flex;
+    flex-direction: column;   /* stack everything top to bottom */
+    gap: 0.5rem;
+    text-align: left;
+}
+
+.commission-form label {
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 0.75rem;
+}
+
+.commission-form input,
+.commission-form select,
+.commission-form textarea {
+    padding: 0.7rem;
+    border: 1px solid var(--blush);
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    background: white;
+}
+
+.commission-form input:focus,
+.commission-form select:focus,
+.commission-form textarea:focus {
+    outline: 2px solid var(--gold);
+}
+
+.commission-form .button {
+    margin-top: 1.25rem;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    align-self: center;
+}
+
+/* ---------- One section at a time ---------- */
+main {
+    min-height: calc(100vh - 150px);   /* keeps the footer at the bottom */
+}
+
+main > section:not(.active) {
+    display: none;                     /* hide every section that isn't active */
+}
+
+main > section.active {
+    animation: slideIn 0.5s ease;      /* the active one slides in */
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(40px);   /* start a little to the right, invisible */
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);      /* end in place, fully visible */
+    }
+}
+
+.nav-links a.active-link {
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+/* ---------- Phone menu (☰) ---------- */
+.menu-toggle {
+    display: none;              /* hidden on laptops */
+    background: none;
+    border: none;
+    font-size: 1.75rem;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .nav {
+        flex-direction: row;    /* logo left, ☰ right */
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;         /* show ☰ on phones */
+    }
+
+    .nav-links {
+        display: none;          /* links hidden until ☰ is tapped */
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 0;
+    }
+
+    .nav-links.open {
+        display: flex;          /* ☰ tapped → show links */
+    }
+}
